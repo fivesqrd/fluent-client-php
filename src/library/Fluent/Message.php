@@ -30,7 +30,7 @@ class Message
     public function get($id)
     {
         return new Message\Get(
-            new \Fluent\Api($this->_defaults['key'], $this->_defaults['secret']),
+            new Api($this->_defaults['key'], $this->_defaults['secret'], $this->_defaults['endpoint'] ?? null),
             $id
         );
     } 
@@ -41,7 +41,7 @@ class Message
     public function find()
     {
         return new Message\Find(
-            new \Fluent\Api($this->_defaults['key'], $this->_defaults['secret'])
+            new Api($this->_defaults['key'], $this->_defaults['secret'], $this->_defaults['endpoint'] ?? null)
         );
     } 
 }

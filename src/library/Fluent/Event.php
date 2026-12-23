@@ -17,7 +17,7 @@ class Event
     public function get($id)
     {
         return new Event\Get(
-            new \Fluent\Api($this->_defaults['key'], $this->_defaults['secret']),
+            new Api($this->_defaults['key'], $this->_defaults['secret'], $this->_defaults['endpoint'] ?? null),
             $id
         );
     } 
@@ -28,7 +28,7 @@ class Event
     public function find()
     {
         return new Event\Find(
-            new \Fluent\Api($this->_defaults['key'], $this->_defaults['secret'])
+            new Api($this->_defaults['key'], $this->_defaults['secret'], $this->_defaults['endpoint'] ?? null)
         );
     } 
 }
