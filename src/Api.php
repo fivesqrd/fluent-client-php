@@ -20,7 +20,7 @@ class Api
         $this->_curl = curl_init();
         $this->_key = $key;
         $this->_secret = $secret;
-        $this->_endpoint = $endpoint;
+        $this->_endpoint = $endpoint === null ? null : rtrim($endpoint, '/');
         $this->_debug = $debug;
     }
 
